@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJoz Hero</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+}
+
+.header{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:100;
+}
+.container{
+    width:75%;
+    margin:auto;
+}
+
+.navbar{
+    height:95px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:35px;
+    font-weight:700;
+    padding-right: 90px;
+}
+
+.menu{
+    display:flex;
+    gap:42px;
+    /* justify-content: space-between; */
+    list-style:none;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-size:17px;
+    text-transform:uppercase;
+}
+
+.menu a.active{
+    border-bottom:3px solid white;
+    padding-bottom:10px;
+}
+
+.social{
+    display:flex;
+    gap:20px;
+    color:white;
+    font-size:20px;
+}
+
+.top-bar{
+    width:75%;
+    height:55px;
+    background:#444;
+    margin:auto;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    padding-right:18px;
+}
+
+.menu-box{
+    background:#111;
+    color:white;
+    padding:5px 10px;
+    /* font-size:20px; */
+    font-weight:550;
+    border-radius: 10px;
+}
+
+.hero{
+    height:145vh;
+    background:
+    linear-gradient(rgba(45,0,120,.65),rgba(45,0,120,.65)),
+    url("./firstimg.png");
+    background-size:cover;
+    background-position:center;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-content{
+    margin-top:130px;   
+}
+
+.subtitle{
+    letter-spacing:6px;
+    font-size:15px;
+    font-weight:500;
+    margin-bottom:25px;
+}
+
+.hero-content h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:110px;
+    font-weight:150;
+    margin-bottom:30px;
+    padding-top: 0px;
+}
+
+.hero-content p{
+    width:500px;
+    max-width:90%;
+    margin:auto;
+    font-size:15px;
+    line-height:30px;
+    padding-bottom: 0px;
+}
+
+.play-btn{
+    width:95px;
+    height:95px;
+    border-radius:50%;
+    background:white;
+    color:#6c22ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:40px auto 0;
+    font-size:38px;
+}
+
+@media(max-width:900px){
+    .container{
+        width:90%;
+    }
+
+    .menu,
+    .social{
+        display:none;
+    }
+
+    .top-bar{
+        width:90%;
+    }
+
+    .hero-content h1{
+        font-size:65px;
+    }
+
+    .subtitle{
+        font-size:15px;
+        letter-spacing:7px;
+    }
+
+    .hero-content p{
+        font-size:16px;
+    }
+}
+.events{
+  padding:100px 0;
+  background:#fff;
+  overflow:hidden;
+}
+
+.event-heading{
+  display:flex;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.event-heading h2{
+  font-size:42px;
+  font-weight:900;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+
+.heading-line{
+  height:1px;
+  background:#eee;
+  flex:1;
+  margin-left:25px;
+}
+
+.arrows{
+  display:flex;
+  gap:15px;
+  margin-left:20px;
+  font-size:36px;
+  color:#aaa;
+}
+
+.slider{
+  overflow:hidden;
+  width:100%;
+}
+
+.slider-track{
+  display:flex;
+  gap:35px;
+  width:max-content;
+  animation:eventScroll 22s linear infinite;
+}
+
+.slider-track:hover{
+  animation-play-state:paused;
+}
+
+.event-card{
+  width:320px;
+  flex-shrink:0;
+  position:relative;
+  background:#fff;
+  box-shadow:0 8px 30px rgba(0,0,0,.08);
+}
+
+.event-card img{
+  width:100%;
+  height:430px;
+  object-fit:cover;
+}
+
+.date-box{
+  position:absolute;
+  left:50%;
+  top:390px;
+  transform:translateX(-50%);
+  background:#5c00d6;
+  color:#fff;
+  padding: 14px 28px;
+  /* padding:150px 35px 35px; */
+  font-size:20px;
+  font-weight:700;
+}
+
+.event-info{
+  padding:70px 35px 35px;
+}
+
+.event-info h3{
+  font-size:30px;
+  font-weight:900;
+  margin-bottom:18px;
+}
+
+.event-info p{
+  color:#888;
+  font-size:18px;
+}
+
+@keyframes eventScroll{
+  from{
+    transform:translateX(0);
+  }
+  to{
+    transform:translateX(-50%);
+  }
+}
+
+@media(max-width:900px){
+  .event-card{
+    width:320px;
+  }
+
+  .event-card img{
+    height:340px;
+  }
+
+  .date-box{
+    top:305px;
+  }
+
+  .event-heading{
+    display:block;
+  }
+
+  .heading-line,
+  .arrows{
+    display:none;
+  }
+}
+/* ABOUT SECTION SAME STYLE */
+
+.about{
+    /* padding:120px 0;     */
+    background:#fff;
+    overflow:hidden;
+    /* padding-bottom: -50px; */
+}
+
+.about-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:50px;
+}
+
+.about-image{
+    position:relative;
+    min-height:500px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.about-image img{
+    width:430px;
+    height:520px;
+    object-fit:cover;
+    clip-path:polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    position:relative;
+    z-index:5;
+}
+
+.shape{
+    position:absolute;
+    background:rgba(92,0,214,.25);
+    transform:rotate(45deg);
+}
+
+.shape1{
+    width:300px;
+    height:300px;
+    left:50px;
+    top:80px;
+}
+
+.shape2{
+    width:250px;
+    height:250px;
+    right:50px;
+    top:30px;
+    background:rgba(92,0,214,.18);
+}
+
+.shape3{
+    width:220px;
+    height:220px;
+    left:20px;
+    bottom:70px;
+    background:rgba(92,0,214,.45);
+}
+
+.shape4{
+    width:170px;
+    height:170px;
+    right:90px;
+    bottom:50px;
+    background:rgba(92,0,214,.08);
+}
+
+.about-text{
+    position:relative;
+    z-index:2;
+}
+
+.bg-word{
+    position:absolute;
+    top:-0px;
+    bottom:10px;
+    font-size:100px;
+    font-weight:550;
+    color:#f1f1f1;
+    z-index:-1;
+}
+
+.about-text h2{
+    font-size:38px;
+    font-weight:900;
+    margin-top: 20px;
+    margin-bottom:35px;
+    letter-spacing:1px;
+}
+
+.about-text p{
+    color:#222;
+    font-size:20px;
+    line-height:35px;
+    max-width:650px;
+    margin-bottom:45px;
+}
+
+.about-btn{
+    display:inline-block;
+    background:#5c00d6;
+    color:white;
+    padding:18px 45px;
+    font-size:16px;
+    letter-spacing:3px;
+    text-decoration:none;
+    font-weight:700;
+}
+
+@media(max-width:900px){
+
+    .about-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .about-image{
+        min-height:450px;
+    }
+
+    .about-image img{
+        width:330px;
+        height:420px;
+    }
+
+    .bg-word{
+        font-size:90px;
+        left:50%;
+        transform:translateX(-50%);
+    }
+}
+.services{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    height:760px;   /* same style height */
+    margin-top:80px;
+}
+
+.services-left{
+    position:relative;
+    height:760px;
+}
+
+.services-left img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.services-right{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    height:760px;
+}
+
+.service-card{
+    background:#6a00ff;
+    color:white;
+    padding:60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.icon{
+    font-size:50px;
+    margin-bottom:25px;
+}
+
+.service-card h3{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.service-card p{
+    font-size:18px;
+    line-height:32px;
+}
+
+.play-circle{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#6c00ff;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:34px;
+    box-shadow:0 0 0 15px rgba(108,0,255,.2);
+}
+
+@media(max-width:900px){
+
+.services{
+    grid-template-columns:1fr;
+    height:auto;
+}
+
+.services-left{
+    height:450px;
+}
+
+.services-right{
+    height:auto;
+    grid-template-columns:1fr;
+}
+
+}
+/* LATEST TRACKS SECTION */
+
+.latest-tracks{
+    padding:110px 0;
+    background:#fff;
+}
+
+.tracks-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:70px;
+}
+
+.tracks-header > div{
+    position:relative;
+}
+
+.bg-track-title{
+    position:absolute;
+    top:-60px;
+    left:0;
+    font-size:105px;
+    color:#f1f1f1;
+    font-family:serif;
+    font-weight:700;
+    white-space:nowrap;
+    z-index:0;
+}
+
+.tracks-header h2{
+    position:relative;
+    z-index:2;
+    font-size:44px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.view-btn{
+    border:2px solid #5c00d6;
+    padding:18px 34px;
+    color:#111;
+    text-decoration:none;
+    font-size:18px;
+    letter-spacing:4px;
+    font-weight:500;
+}
+
+.tracks-content{
+    display:grid;
+    grid-template-columns:1.25fr .95fr;
+    gap:70px;
+    align-items:start;
+}
+
+.tracks-list{
+    height:650px;
+    overflow:hidden;
+    padding-right:20px;
+}
+
+.music-item{
+    margin-bottom:70px;
+}
+
+.music-item h3{
+    font-size:28px;
+    font-weight:900;
+    margin-bottom:28px;
+}
+
+.audio-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.round-play{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    border:2px solid #ddd;
+    color:#5c00d6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+}
+
+.audio-row span{
+    font-size:22px;
+}
+
+.music-line{
+    width:300px;
+    height:6px;
+    background:#ddd;
+}
+
+.sound{
+    font-size:20px !important;
+}
+
+.volume-line{
+    width:90px;
+    height:6px;
+    background:#ddd;
+}
+
+.volume-line span{
+    display:block;
+    width:70%;
+    height:100%;
+    background:#5c00d6;
+}
+
+.track-image-box{
+    position:relative;
+    padding-left:55px;
+}
+
+.side-line{
+    position:absolute;
+    left:0;
+    top:60px;
+    width:6px;
+    height:420px;
+    background:#111;
+    border-radius:10px;
+}
+
+.image-frame{
+    background:#f3f3f3;
+    padding:0 0 60px 0;
+}
+
+.image-frame img{
+    width:100%;
+    height:570px;
+    object-fit:cover;
+}
+
+@media(max-width:900px){
+
+    .tracks-header{
+        display:block;
+    }
+
+    .view-btn{
+        display:inline-block;
+        margin-top:30px;
+    }
+
+    .tracks-content{
+        grid-template-columns:1fr;
+    }
+
+    .bg-track-title{
+        font-size:65px;
+    }
+
+    .music-line{
+        width:120px;
+    }
+
+    .audio-row span{
+        font-size:16px;
+    }
+
+    .image-frame img{
+        height:400px;
+    }
+}
+/* YOUTUBE FEED SECTION */
+
+.youtube-feed{
+    padding:110px 0 90px;
+    background:#fff;
+}
+
+.youtube-heading{
+    text-align:center;
+    position:relative;
+    margin-bottom:70px;
+}
+
+.youtube-heading h1{
+    position:absolute;
+    left:50%;
+    top:-55px;
+    transform:translateX(-50%);
+    font-size:105px;
+    color:#f1f1f1;
+    font-family:serif;
+    font-weight:700;
+    white-space:nowrap;
+    z-index:0;
+}
+
+.youtube-heading h2{
+    position:relative;
+    z-index:2;
+    font-size:44px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.youtube-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+}
+
+.youtube-card{
+    background:#fff;
+}
+
+.youtube-img{
+    position:relative;
+    height:300px;
+    overflow:hidden;
+}
+
+.youtube-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.youtube-play{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:white;
+    color:#5c00d6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+}
+
+.youtube-card h3{
+    font-size:28px;
+    font-weight:900;
+    line-height:40px;
+    padding:30px 30px 35px;
+}
+
+.shadow-card{
+    box-shadow:0 15px 45px rgba(0,0,0,.08);
+}
+
+@media(max-width:900px){
+
+    .youtube-grid{
+        grid-template-columns:1fr;
+    }
+
+    .youtube-heading h1{
+        font-size:60px;
+    }
+
+    .youtube-card h3{
+        font-size:24px;
+    }
+}
+/* COUNTDOWN + FOOTER SECTION */
+
+.festival-footer{
+    /* background:#21003d; */
+    background-image: url(./bgimg.png);
+    color:white;
+}
+
+.countdown-section{
+    height:760px;
+    background:
+    linear-gradient(rgba(0,20,40,.35),rgba(0,20,40,.35)),
+    url("./prudhvi.png") center/cover;
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+}
+
+.countdown-content{
+    position:relative;
+    z-index:5;
+    padding-top:120px;
+}
+
+.countdown-content h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:86px;
+    font-weight:300;
+    margin-bottom:45px;
+}
+
+.count-subtitle{
+    font-size:27px;
+    letter-spacing:10px;
+    margin-bottom:55px;
+}
+
+.countdown-boxes{
+    display:flex;
+    justify-content:center;
+    gap:85px;
+    margin-bottom:70px;
+}
+
+.count-box h2{
+    font-size:78px;
+    line-height:80px;
+    font-weight:900;
+}
+
+.count-box span{
+    font-size:18px;
+    letter-spacing:8px;
+}
+
+.ticket-btn{
+    background:#6500d6;
+    color:white;
+    text-decoration:none;
+    padding:18px 42px;
+    font-size:18px;
+    letter-spacing:4px;
+    font-weight:600;
+}
+
+.wave{
+    position:absolute;
+    left:-5%;
+    width:110%;
+    height:260px;
+    background:#21003d;
+    border-radius:50% 50% 0 0;
+}
+
+.wave-one{
+    bottom:-130px;
+    transform:rotate(5deg);
+    opacity:.95;
+}
+
+.wave-two{
+    bottom:-85px;
+    transform:rotate(-7deg);
+    opacity:.75;
+    background:#3b1671;
+}
+
+.main-footer{
+    background:#21003d;
+    padding:120px 0 55px;
+    position:relative;
+}
+
+.footer-container{
+    width:75%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    align-items:flex-start;
+}
+
+.footer-contact{
+    border-right:1px solid rgba(255,255,255,.18);
+}
+
+.contact-item{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    margin-bottom:45px;
+}
+
+.contact-icon{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:white;
+    color:#6500d6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+}
+
+.contact-item p{
+    color:#aaa;
+    font-size:20px;
+    margin-bottom:8px;
+}
+
+.contact-item h4{
+    font-size:18px;
+}
+
+.footer-center{
+    text-align:center;
+    border-right:1px solid rgba(255,255,255,.18);
+    min-height:180px;
+}
+
+.footer-center h2{
+    font-size:42px;
+    margin-bottom:40px;
+}
+
+.footer-social{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+}
+
+.footer-social a{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:white;
+    color:#6500d6;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    font-weight:700;
+}
+
+.footer-news{
+    padding-left:90px;
+}
+
+.footer-news h2{
+    font-size:35px;
+    margin-bottom:40px;
+}
+
+.email-box{
+    display:flex;
+    width:360px;
+    height:65px;
+    border:1px solid rgba(255,255,255,.25);
+}
+
+.email-box input{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    padding:0 25px;
+    color:white;
+    font-size:18px;
+}
+
+.email-box input::placeholder{
+    color:white;
+}
+
+.email-box button{
+    width:70px;
+    border:none;
+    background:white;
+    color:#6500d6;
+    font-size:28px;
+}
+
+.copyright{
+    text-align:center;
+    color:#aaa;
+    margin-top:70px;
+    font-size:18px;
+}
+
+@media(max-width:900px){
+
+    .countdown-section{
+        height:auto;
+        padding-bottom:160px;
+    }
+
+    .countdown-content h1{
+        font-size:55px;
+    }
+
+    .countdown-boxes{
+        flex-wrap:wrap;
+        gap:35px;
+    }
+
+    .footer-container{
+        grid-template-columns:1fr;
+        gap:50px;
+        width:90%;
+    }
+
+    .footer-contact,
+    .footer-center{
+        border-right:none;
+    }
+
+    .footer-news{
+        padding-left:0;
+    }
+
+    .email-box{
+        width:100%;
+    }
+}
+
+.icon{display:inline-block;animation:iconBounce 2.3s ease-in-out infinite;}
+.service-card:hover .icon{animation:iconSpin .65s ease;}
+@keyframes iconBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes iconSpin{to{transform:rotate(360deg) scale(1.2)}}
+
+.about-btn,.view-btn,.ticket-btn,.site-btn{position:relative;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease;}
+.about-btn:before,.view-btn:before,.ticket-btn:before,.site-btn:before{content:"";position:absolute;top:0;left:-120%;width:80%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg);transition:.65s;}
+.about-btn:hover:before,.view-btn:hover:before,.ticket-btn:hover:before,.site-btn:hover:before{left:140%;}
+.about-btn:hover,.view-btn:hover,.ticket-btn:hover,.site-btn:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(92,0,214,.32);}
+
+/* 33 footer icons */
+.contact-icon,.footer-social a{transition:transform .35s ease,box-shadow .35s ease;animation:footerIconPulse 3s ease-in-out infinite;}
+.contact-icon:hover,.footer-social a:hover{transform:translateY(-8px) rotate(12deg);box-shadow:0 0 24px rgba(255,255,255,.35);}
+@keyframes footerIconPulse{0%,100%{box-shadow:0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 18px rgba(255,255,255,.18)}}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<div class="container">
+    <div class="navbar">
+
+        <div class="logo">DJoz</div>
+
+        <ul class="menu">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="./about/about.html">About</a></li>
+            <li><a href="./Discography/Discography.html">Discography</a></li>
+            <li><a href="./Tours/tours.html">Tours</a></li>
+            <li><a href="./Videos/videos.html">Videos</a></li>
+            <li><a href="./">Pages</a></li>
+            <li><a href="./Contact.html">Contact</a></li>
+        </ul>
+
+        <div class="social">
+            <!-- <span>f</span> -->
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+             <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+             </svg>
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-twitter" viewBox="0 0 16 16">
+             <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15"/>
+             </svg>
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+             <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+             </svg>
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dribbble" viewBox="0 0 16 16">
+             <path fill-rule="evenodd" d="M8 0C3.584 0 0 3.584 0 8s3.584 8 8 8c4.408 0 8-3.584 8-8s-3.592-8-8-8m5.284 3.688a6.8 6.8 0 0 1 1.545 4.251c-.226-.043-2.482-.503-4.755-.217-.052-.112-.096-.234-.148-.355-.139-.33-.295-.668-.451-.99 2.516-1.023 3.662-2.498 3.81-2.69zM8 1.18c1.735 0 3.323.65 4.53 1.718-.122.174-1.155 1.553-3.584 2.464-1.12-2.056-2.36-3.74-2.551-4A7 7 0 0 1 8 1.18m-2.907.642A43 43 0 0 1 7.627 5.77c-3.193.85-6.013.833-6.317.833a6.87 6.87 0 0 1 3.783-4.78zM1.163 8.01V7.8c.295.01 3.61.053 7.02-.971.199.381.381.772.555 1.162l-.27.078c-3.522 1.137-5.396 4.243-5.553 4.504a6.82 6.82 0 0 1-1.752-4.564zM8 14.837a6.8 6.8 0 0 1-4.19-1.44c.12-.252 1.509-2.924 5.361-4.269.018-.009.026-.009.044-.017a28.3 28.3 0 0 1 1.457 5.18A6.7 6.7 0 0 1 8 14.837m3.81-1.171c-.07-.417-.435-2.412-1.328-4.868 2.143-.338 4.017.217 4.251.295a6.77 6.77 0 0 1-2.924 4.573z"/>
+             </svg>
+        </div>
+
+    </div>
+</div>
+
+<div class="top-bar">
+    <button class="menu-box">MENU ☰</button>
+</div>
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="subtitle">NEW SINGLE</div>
+
+        <h1>Feel the heart beats</h1>
+
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+            sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+
+        <div class="play-btn">▶</div>
+
+    </div>
+
+</section>
+<section class="events">
+  <div class="container">
+
+    <div class="event-heading">
+      <h2>UPCOMING EVENTS</h2>
+      <div class="heading-line"></div>
+      <div class="arrows">
+        <span>‹</span>
+        <span>›</span>
+      </div>
+    </div>
+
+    <div class="slider">
+      <div class="slider-track">
+
+        <div class="event-card">
+          <img src="./eventimg1.png">
+          <div class="date-box">Dec 15, 2019</div>
+          <div class="event-info">
+            <h3>David Guetta Miami Ultra</h3>
+            <p>📍 Funkhaus Berlin, Berlin, Germany</p>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <img src="./eventimg2.png">
+          <div class="date-box">Dec 15, 2019</div>
+          <div class="event-info">
+            <h3>David Guetta Miami Ultra</h3>
+            <p>📍 Funkhaus Berlin, Berlin, Germany</p>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <img src="./eventimg3.png">
+          <div class="date-box">Dec 15, 2019</div>
+          <div class="event-info">
+            <h3>David Guetta Miami Ultra</h3>
+            <p>📍 Funkhaus Berlin, Berlin, Germany</p>
+          </div>
+        </div>
+
+        <!-- duplicate cards for smooth auto-scroll -->
+        <div class="event-card">
+          <img src="./eventimg1.png">
+          <div class="date-box">Dec 15, 2019</div>
+          <div class="event-info">
+            <h3>David Guetta Miami Ultra</h3>
+            <p>📍 Funkhaus Berlin, Berlin, Germany</p>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <img src="./eventimg2.png">
+          <div class="date-box">Dec 15, 2019</div>
+          <div class="event-info">
+            <h3>David Guetta Miami Ultra</h3>
+            <p>📍 Funkhaus Berlin, Berlin, Germany</p>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <img src="./eventimg3.png">
+          <div class="date-box">Dec 15, 2019</div>
+          <div class="event-info">
+            <h3>David Guetta Miami Ultra</h3>
+            <p>📍 Funkhaus Berlin, Berlin, Germany</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="about" id="about">
+
+    <div class="container about-container">
+
+        <div class="about-image">
+
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+            <div class="shape shape4"></div>
+
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=900" alt="DJ Alexandra">
+
+        </div>
+
+        <div class="about-text">
+
+            <h1 class="bg-word">About Me</h1>
+
+            <h2>DJ ALEXANDRA RUD</h2>
+
+            <p>
+                DJ Rainflow knows how to move your mind, body and soul by delivering
+                tracks that stand out from the norm. As if this impressive succession
+                of high impact, floor-filling bombs wasn’t enough to sustain.
+            </p>
+
+            <a href="#" class="about-btn">CONTACT ME</a>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="services">
+
+<div class="services-left">
+
+    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZGolMjBzZXR8ZW58MHx8MHx8fDA%3D">
+
+    <div class="play-circle">
+        ▶
+    </div>
+
+</div>
+
+<div class="services-right">
+
+    <div class="service-card">
+        <div class="icon">♡</div>
+        <h3>Wedding</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</p>
+    </div>
+
+    <div class="service-card">
+        <div class="icon">🍸</div>
+        <h3>Clubs and bar</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</p>
+    </div>
+
+    <div class="service-card">
+        <div class="icon">🎉</div>
+        <h3>Corporate events</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</p>
+    </div>
+
+    <div class="service-card">
+        <div class="icon">🎵</div>
+        <h3>DJ lessons</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</p>
+    </div>
+
+</div>
+
+</section>
+<section class="latest-tracks" id="tracks">
+
+    <div class="container">
+
+        <div class="tracks-header">
+            <div>
+                <h1 class="bg-track-title">Music podcast</h1>
+                <h2>LATEST TRACKS</h2>
+            </div>
+
+            <a href="#" class="view-btn">VIEW ALL TRACKS</a>
+        </div>
+
+        <div class="tracks-content">
+
+            <div class="tracks-list">
+
+                <div class="music-item">
+                    <h3>DAVID GUETTA MIAMI ULTRA</h3>
+
+                    <div class="audio-row">
+                        <div class="round-play">▶</div>
+                        <span>00:00</span>
+                        <div class="music-line"></div>
+                        <span>00:00</span>
+                        <span class="sound">🔊</span>
+                        <div class="volume-line"><span></span></div>
+                    </div>
+                </div>
+
+                <div class="music-item">
+                    <h3>DAVID GUETTA MIAMI ULTRA</h3>
+
+                    <div class="audio-row">
+                        <div class="round-play">▶</div>
+                        <span>00:00</span>
+                        <div class="music-line"></div>
+                        <span>00:00</span>
+                        <span class="sound">🔊</span>
+                        <div class="volume-line"><span></span></div>
+                    </div>
+                </div>
+
+                <div class="music-item">
+                    <h3>DAVID GUETTA MIAMI ULTRA</h3>
+
+                    <div class="audio-row">
+                        <div class="round-play">▶</div>
+                        <span>00:00</span>
+                        <div class="music-line"></div>
+                        <span>00:00</span>
+                        <span class="sound">🔊</span>
+                        <div class="volume-line"><span></span></div>
+                    </div>
+                </div>
+
+                <div class="music-item">
+                    <h3>DAVID GUETTA MIAMI ULTRA</h3>
+
+                    <div class="audio-row">
+                        <div class="round-play">▶</div>
+                        <span>00:00</span>
+                        <div class="music-line"></div>
+                        <span>00:00</span>
+                        <span class="sound">🔊</span>
+                        <div class="volume-line"><span></span></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="track-image-box">
+                <div class="side-line"></div>
+                <div class="image-frame">
+                    <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?q=80&w=900">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="youtube-feed" id="videos">
+
+    <div class="container">
+
+        <div class="youtube-heading">
+            <h1>Latest videos</h1>
+            <h2>YOUTUBE FEED</h2>
+        </div>
+
+        <div class="youtube-grid">
+
+            <div class="youtube-card">
+                <div class="youtube-img">
+                    <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=800">
+                    <div class="youtube-play">▶</div>
+                </div>
+                <h3>David Guetta Miami Ultra Music Festival 2019</h3>
+            </div>
+
+            <div class="youtube-card">
+                <div class="youtube-img">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=800">
+                    <div class="youtube-play">▶</div>
+                </div>
+                <h3>Martin Garrix (Full live-set) | SLAM!Koningsdag</h3>
+            </div>
+
+            <div class="youtube-card shadow-card">
+                <div class="youtube-img">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800">
+                    <div class="youtube-play">▶</div>
+                </div>
+                <h3>Dimitri Vegas, Steve Aoki & Like Mike’s “3 Are Legend”</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="festival-footer">
+
+    <div class="countdown-section">
+
+        <div class="countdown-content">
+
+            <h1>Tomorrowland 2020</h1>
+
+            <p class="count-subtitle">MUSIC FESTIVAL START IN</p>
+
+            <div class="countdown-boxes">
+
+                <div class="count-box">
+                    <h2>29</h2>
+                    <span>DAYS</span>
+                </div>
+
+                <div class="count-box">
+                    <h2>21</h2>
+                    <span>HOURS</span>
+                </div>
+
+                <div class="count-box">
+                    <h2>12</h2>
+                    <span>MINUTES</span>
+                </div>
+
+                <div class="count-box">
+                    <h2>02</h2>
+                    <span>SECONDS</span>
+                </div>
+
+            </div>
+
+            <a href="#" class="ticket-btn">BUY TICKETS</a>
+
+        </div>
+
+        <div class="wave wave-one"></div>
+        <div class="wave wave-two"></div>
+
+    </div>
+
+    <footer class="main-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-contact">
+
+                <div class="contact-item">
+                    <div class="contact-icon">☎</div>
+                    <div>
+                        <p>Phone</p>
+                        <h4>1-677-124-44227</h4>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">✉</div>
+                    <div>
+                        <p>Email</p>
+                        <h4>DJ.Music@gmail.com</h4>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-center">
+
+                <h2>DJoz</h2>
+
+                <div class="footer-social">
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+                    <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+                    </svg></a>
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-twitter" viewBox="0 0 16 16">
+                    <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15"/>
+                    </svg></a>
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+                    <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                    </svg></a>
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dribbble" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 0C3.584 0 0 3.584 0 8s3.584 8 8 8c4.408 0 8-3.584 8-8s-3.592-8-8-8m5.284 3.688a6.8 6.8 0 0 1 1.545 4.251c-.226-.043-2.482-.503-4.755-.217-.052-.112-.096-.234-.148-.355-.139-.33-.295-.668-.451-.99 2.516-1.023 3.662-2.498 3.81-2.69zM8 1.18c1.735 0 3.323.65 4.53 1.718-.122.174-1.155 1.553-3.584 2.464-1.12-2.056-2.36-3.74-2.551-4A7 7 0 0 1 8 1.18m-2.907.642A43 43 0 0 1 7.627 5.77c-3.193.85-6.013.833-6.317.833a6.87 6.87 0 0 1 3.783-4.78zM1.163 8.01V7.8c.295.01 3.61.053 7.02-.971.199.381.381.772.555 1.162l-.27.078c-3.522 1.137-5.396 4.243-5.553 4.504a6.82 6.82 0 0 1-1.752-4.564zM8 14.837a6.8 6.8 0 0 1-4.19-1.44c.12-.252 1.509-2.924 5.361-4.269.018-.009.026-.009.044-.017a28.3 28.3 0 0 1 1.457 5.18A6.7 6.7 0 0 1 8 14.837m3.81-1.171c-.07-.417-.435-2.412-1.328-4.868 2.143-.338 4.017.217 4.251.295a6.77 6.77 0 0 1-2.924 4.573z"/>
+                    </svg></a>
+                </div>
+
+            </div>
+
+            <div class="footer-news">
+
+                <h2>Stay With me</h2>
+
+                <div class="email-box">
+                    <input type="email" placeholder="Email">
+                    <button>➤</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            Copyright © 2026 All rights reserved | This template is made with ❤ by Colorlib
+        </p>
+
+    </footer>
+
+</section>
+
+</body>
+</html>

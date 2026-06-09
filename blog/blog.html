@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJoz Blog </title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:sans-serif;background:#fff;color:#111}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+/* HEADER */
+.header{
+  background:#2d014d;
+  width:100%;
+  padding:20px 0 0;
+}
+
+.top-nav{
+  width:75%;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+}
+
+.logo{
+  color:#fff;
+  font-size:50px;
+  font-weight:900;
+}
+
+.nav-links{
+  display:flex;
+  gap:38px;
+  list-style:none;
+}
+
+.nav-links a{
+  color:#fff;
+  text-decoration:none;
+  font-size:17px;
+  font-weight:600;
+  position:relative;
+}
+
+.nav-links a.active::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-15px;
+  width:100%;
+  height:3px;
+  background:#fff;
+}
+
+.social{
+  display:flex;
+  gap:16px;
+  color:#fff;
+}
+
+.social span{
+  color:#fff;
+  font-size:18px;
+}
+
+.menu-bar{
+  width:75%;
+  height:66px;
+  margin:35px auto 0;
+  background:#555;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  padding-right:15px;
+}
+
+.menu-btn{
+  background:#222;
+  color:#fff;
+  border:0;
+  padding:12px 20px;
+  font-size:18px;
+  font-weight:700;
+}
+
+.blog{
+    padding:100px 0 60px;
+}
+.container{
+    width:1170px;
+    margin:0 auto;
+}
+.row{
+    display:flex;
+    flex-wrap:wrap;
+    margin:0 -15px;
+}
+.col-left{
+    width:66.666%;
+    padding:0 15px;
+}
+.col-right{
+    width:33.333%;
+    padding:0 15px;
+}
+
+/* title */
+.section-title{
+    margin-bottom:80px;
+    position:relative;
+    z-index:1;
+}
+.section-title h2{
+    font-size:42px;
+    color:#111;
+    font-weight:700;
+    text-transform:uppercase;
+}
+.section-title h1{
+    font-size:100px;
+    color:#f2f2f2;
+    font-family:Georgia,serif;
+    position:absolute;
+    left:0;
+    top:-48px;
+    width:100%;
+    z-index:-1;
+    font-weight:700;
+}
+
+/* large blog */
+.blog__large{
+    box-shadow:0 3px 10px rgba(22,41,124,.1);
+    margin-bottom:50px;
+}
+.blog__large__pic{
+    height:370px;
+    position:relative;
+    background:url("https://preview.colorlib.com/theme/djoz/img/blog/large-item.jpg") top center/cover no-repeat;
+}
+.blog__large__pic a{
+    font-size:16px;
+    height:40px;
+    width:40px;
+    background:rgba(245,245,245,.3);
+    border-radius:50%;
+    color:#fff;
+    line-height:40px;
+    text-align:center;
+    position:absolute;
+    right:12px;
+    bottom:12px;
+}
+.blog__large__text{
+    background:#fff;
+    text-align:center;
+    padding:30px 40px 0;
+}
+.blog__large__text span,
+.blog__item__text span{
+    font-size:13px;
+    text-transform:uppercase;
+    color:#5c00ce;
+}
+.blog__large__text h4{
+    font-size:24px;
+    color:#111;
+    font-weight:700;
+    line-height:31px;
+    margin-top:5px;
+    margin-bottom:15px;
+}
+.blog__large__text p{
+    font-size:15px;
+    color:#444;
+    line-height:26px;
+    margin-bottom:40px;
+}
+.blog__large__widget{
+    border-top:1px solid #f2f2f2;
+    padding:15px 0 20px;
+    text-align:left;
+    margin:0 30px;
+}
+.widget-row{
+    display:flex;
+    justify-content:space-between;
+}
+.blog__large__widget ul li,
+.blog__item__text ul li{
+    font-size:13px;
+    color:#888;
+    display:inline-block;
+    list-style:none;
+    margin-right:20px;
+    position:relative;
+}
+.blog__large__widget ul li span,
+.blog__item__text ul li span{
+    color:#111;
+}
+.blog__large__widget ul li:after,
+.blog__item__text ul li:after{
+    position:absolute;
+    right:-14px;
+    top:-2px;
+    content:"|";
+}
+.blog__large__widget ul li:last-child:after,
+.blog__item__text ul li:last-child:after{
+    display:none;
+}
+
+/* cards */
+.blog-grid{
+    display:flex;
+    flex-wrap:wrap;
+    margin:0 -15px;
+}
+.blog-col{
+    width:50%;
+    padding:0 15px;
+}
+.blog__item{
+    box-shadow:0 3px 10px rgba(22,41,124,.1);
+    margin-bottom:50px;
+}
+.blog__item__pic img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+.blog__item__text{
+    text-align:center;
+    background:#fff;
+    padding:20px 20px 25px;
+}
+.blog__item__text h5{
+    color:#111;
+    font-weight:700;
+    line-height:26px;
+    font-size:20px;
+    margin-top:10px;
+    margin-bottom:12px;
+}
+
+/* sidebar */
+.blog__sidebar__item{
+    text-align:center;
+    margin-bottom:65px;
+}
+.blog__sidebar__title{
+    text-align:center;
+    margin-bottom:35px;
+}
+.blog__sidebar__title h4{
+    color:#111;
+    font-weight:700;
+    position:relative;
+    padding-bottom:20px;
+    font-size:24px;
+}
+.blog__sidebar__title h4:before{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:5px;
+    width:70px;
+    background:#e1e1e1;
+    content:"";
+    margin:0 auto;
+}
+.blog__sidebar__item p{
+    font-size:15px;
+    color:#444;
+    line-height:26px;
+    margin-bottom:15px;
+}
+.blog__sidebar__item form input{
+    height:50px;
+    font-size:15px;
+    color:#444;
+    padding-left:20px;
+    border:1px solid #e1e1e1;
+    width:100%;
+    margin-bottom:20px;
+    font-family:inherit;
+}
+.site-btn{
+    font-size:15px;
+    color:#fff;
+    background:#5c00ce;
+    font-weight:700;
+    letter-spacing:2px;
+    border:none;
+    text-transform:uppercase;
+    padding:14px 30px;
+    width:100%;
+    cursor:pointer;
+    font-family:inherit;
+}
+.blog__sidebar__social a{
+    display:inline-block;
+    font-size:18px;
+    color:#111;
+    width:50px;
+    height:50px;
+    background:#f2f2f2;
+    border-radius:50%;
+    line-height:50px;
+    text-align:center;
+    margin-right:6px;
+    margin-bottom:5px;
+}
+.recent__item{
+    display:block;
+    overflow:hidden;
+    margin-bottom:25px;
+    text-align:left;
+}
+.recent__item__pic{
+    float:left;
+    margin-right:25px;
+}
+.recent__item__pic img{
+    width:120px;
+    height:90px;
+    object-fit:cover;
+}
+.recent__item__text{
+    overflow:hidden;
+}
+.recent__item__text h6{
+    color:#111;
+    line-height:21px;
+    font-weight:700;
+    font-size:16px;
+}
+.recent__item__text span{
+    font-size:13px;
+    color:#888;
+}
+
+
+/* RESPONSIVE FIXES */
+@media (max-width: 1300px){
+  .top-nav,.menu-bar{width:90%;}
+  .container{width:95%;}
+}
+
+@media (max-width: 1199px){
+  .container{width:960px;}
+  .top-nav{width:92%;gap:18px;}
+  .nav-links{gap:22px;}
+  .nav-links a{font-size:15px;}
+  .logo{font-size:42px;}
+  .blog__item__pic img{height:220px;}
+  .footer-content{grid-template-columns:1fr 1fr 1fr;gap:30px;}
+  .footer-right{padding-left:35px;}
+}
+
+@media (max-width: 991px){
+  .header{padding-top:18px;}
+  .top-nav{width:92%;align-items:flex-start;}
+  .nav-links,.header .social{display:none;}
+  .menu-bar{display:flex;width:92%;height:56px;margin:22px auto 0;}
+  .container{width:720px;}
+  .col-left,.col-right{width:100%;}
+  .col-right{margin-top:25px;}
+  .blog{padding:80px 0 40px;}
+  .section-title{margin-bottom:65px;}
+  .blog__sidebar__item{max-width:520px;margin-left:auto;margin-right:auto;}
+  .recent__item{max-width:420px;margin-left:auto;margin-right:auto;}
+  .footer-content{grid-template-columns:1fr;text-align:center;gap:45px;}
+  .footer-left,.footer-center{border-right:0;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:40px;}
+  .footer-info{justify-content:center;}
+  .footer-right{padding-left:0;}
+  .email-box{margin:0 auto;}
+  .about-footer{padding:130px 0 70px;}
+}
+
+@media (max-width: 767px){
+  .container{width:100%;padding:0 15px;}
+  .row,.blog-grid{margin:0;}
+  .col-left,.col-right,.blog-col{padding:0;width:100%;}
+  .blog{padding:65px 0 35px;}
+  .logo{font-size:36px;}
+  .menu-bar{height:52px;}
+  .menu-btn{font-size:15px;padding:10px 15px;}
+  .section-title{margin-bottom:48px;}
+  .section-title h1{font-size:62px;top:-32px;line-height:1;}
+  .section-title h2{font-size:34px;}
+  .blog__large__pic{height:280px;}
+  .blog__large__text{padding:25px 18px 0;}
+  .blog__large__text h4{font-size:21px;line-height:28px;}
+  .blog__large__widget{margin:0;padding:15px 0;}
+  .widget-row{display:block;text-align:center;}
+  .widget-row ul{margin-bottom:8px;}
+  .blog__item{margin-bottom:35px;}
+  .blog__item__pic img{height:235px;}
+  .blog__item__text h5{font-size:20px;}
+  .recent__item{display:flex;align-items:center;gap:15px;}
+  .recent__item__pic{float:none;margin-right:0;flex:0 0 110px;}
+  .recent__item__pic img{width:110px;height:80px;}
+  .about-footer{padding:110px 0 55px;}
+  .footer-wave{top:-90px;height:210px;}
+  .footer-content{width:90%;gap:35px;}
+  .footer-info{gap:15px;margin-bottom:28px;}
+  .footer-icon{width:55px;height:55px;font-size:22px;}
+  .footer-center h2{font-size:36px;}
+  .footer-social a{width:48px;height:48px;}
+  .footer-right h2{font-size:28px;}
+  .email-box{height:56px;}
+}
+
+@media (max-width: 480px){
+  .top-nav,.menu-bar{width:94%;}
+  .blog{padding-top:55px;}
+  .section-title h1{font-size:48px;top:-24px;}
+  .section-title h2{font-size:29px;}
+  .blog__large__pic{height:220px;}
+  .blog__large__text h4{font-size:19px;line-height:25px;}
+  .blog__large__text p{margin-bottom:25px;}
+  .blog__large__widget ul li,.blog__item__text ul li{display:block;margin:5px 0;}
+  .blog__large__widget ul li:after,.blog__item__text ul li:after{display:none;}
+  .blog__item__pic img{height:210px;}
+  .blog__sidebar__social a{width:46px;height:46px;line-height:46px;}
+  .recent__item{gap:12px;}
+  .recent__item__pic{flex-basis:95px;}
+  .recent__item__pic img{width:95px;height:72px;}
+  .recent__item__text h6{font-size:15px;line-height:19px;}
+  .footer-content{width:94%;}
+  .footer-info{justify-content:flex-start;text-align:left;}
+}
+
+/* FOOTER */
+.about-footer{
+  background:#260044;
+  color:#fff;
+  position:relative;
+  padding:160px 0 100px;
+  overflow:hidden;
+}
+
+.footer-wave{
+  position:absolute;
+  top:-115px;
+  left:-5%;
+  width:110%;
+  height:260px;
+  background:#260044;
+  border-radius:0 0 50% 50%;
+  transform:rotate(4deg);
+}
+
+.footer-wave::after{
+  content:"";
+  position:absolute;
+  top:30px;
+  left:0;
+  width:100%;
+  height:220px;
+  background:rgba(255,255,255,.18);
+  border-radius:0 0 50% 50%;
+  transform:rotate(-6deg);
+}
+
+.footer-content{
+  width:min(1180px,92%);
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+
+.footer-left,
+.footer-center{
+  border-right:1px solid rgba(255,255,255,.18);
+}
+
+.footer-info{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  margin-bottom:45px;
+}
+
+.footer-info:last-child{
+  margin-bottom:0;
+}
+
+.footer-icon{
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  background:#fff;
+  color:#6500d6;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:27px;
+  flex-shrink:0;
+}
+
+.footer-info p{
+  color:#b7a6c7;
+  font-size:19px;
+  margin-bottom:8px;
+}
+
+.footer-info h4{
+  font-size:18px;
+}
+
+.footer-center{
+  text-align:center;
+}
+
+.footer-center h2{
+  font-size:44px;
+  font-weight:900;
+  margin-bottom:35px;
+}
+
+.footer-social{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.footer-social a{
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#fff;
+  color:#6500d6;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-decoration:none;
+  font-weight:900;
+}
+
+.footer-right{
+  padding-left:65px;
+}
+
+.footer-right h2{
+  font-size:34px;
+  font-weight:900;
+  margin-bottom:35px;
+}
+
+.email-box{
+  display:flex;
+  width:100%;
+  max-width:360px;
+  height:65px;
+  border:1px solid rgba(255,255,255,.25);
+}
+
+.email-box input{
+  flex:1;
+  background:transparent;
+  border:0;
+  outline:0;
+  padding:0 22px;
+  color:#fff;
+  font-size:18px;
+  min-width:0;
+}
+
+.email-box input::placeholder{
+  color:#fff;
+}
+
+.email-box button{
+  width:70px;
+  border:0;
+  background:#fff;
+  color:#6500d6;
+  font-size:26px;
+}
+/* =========================
+   FOOTER RESPONSIVE
+========================= */
+
+@media (max-width: 1200px){
+    .footer-content{
+        width:95%;
+    }
+
+    .footer-right{
+        padding-left:35px;
+    }
+}
+
+@media (max-width: 991px){
+
+    .footer-content{
+        grid-template-columns:1fr;
+        gap:50px;
+        text-align:center;
+    }
+
+    .footer-left,
+    .footer-center{
+        border-right:none;
+        border-bottom:1px solid rgba(255,255,255,.15);
+        padding-bottom:40px;
+    }
+
+    .footer-right{
+        padding-left:0;
+    }
+
+    .footer-info{
+        justify-content:center;
+        text-align:left;
+    }
+
+    .email-box{
+        margin:auto;
+    }
+}
+
+@media (max-width: 768px){
+
+    .about-footer{
+        padding:120px 20px 70px;
+    }
+
+    .footer-wave{
+        height:180px;
+        top:-80px;
+    }
+
+    .footer-wave::after{
+        height:150px;
+    }
+
+    .footer-center h2{
+        font-size:34px;
+    }
+
+    .footer-right h2{
+        font-size:28px;
+    }
+
+    .footer-icon{
+        width:60px;
+        height:60px;
+        font-size:24px;
+    }
+
+    .footer-info h4{
+        font-size:16px;
+    }
+
+    .footer-info p{
+        font-size:15px;
+    }
+
+    .footer-social a{
+        width:50px;
+        height:50px;
+    }
+
+    .email-box{
+        height:55px;
+    }
+
+    .email-box button{
+        width:60px;
+        font-size:20px;
+    }
+}
+
+@media (max-width: 576px){
+
+    .about-footer{
+        padding:100px 15px 60px;
+    }
+
+    .footer-content{
+        gap:35px;
+    }
+
+    .footer-info{
+        flex-direction:column;
+        text-align:center;
+        gap:12px;
+    }
+
+    .footer-center h2{
+        font-size:30px;
+    }
+
+    .footer-right h2{
+        font-size:24px;
+    }
+
+    .footer-social{
+        gap:10px;
+    }
+
+    .footer-social a{
+        width:45px;
+        height:45px;
+    }
+
+    .email-box{
+        max-width:100%;
+    }
+
+    .email-box input{
+        font-size:15px;
+        padding:0 15px;
+    }
+
+    .footer-wave{
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+    <header class="header">
+  <div class="top-nav">
+    <div class="logo">DJoz</div>
+
+    <ul class="nav-links">
+      <li><a href="../landingpage.html">HOME</a></li>
+      <li><a href="../about/about.html">ABOUT</a></li>
+      <li><a href="../Discography/Discography.html">DISCOGRAPHY</a></li>
+      <li><a href="../Tours/tours.html">TOURS</a></li>
+      <li><a href="../Videos/videos.html">VIDEOS</a></li>
+      <li><a href="#" class="active">PAGES</a></li>
+      <li><a href="../Contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="social">
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+             <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+             </svg>
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-twitter" viewBox="0 0 16 16">
+             <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15"/>
+             </svg>
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+             <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+             </svg>
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dribbble" viewBox="0 0 16 16">
+             <path fill-rule="evenodd" d="M8 0C3.584 0 0 3.584 0 8s3.584 8 8 8c4.408 0 8-3.584 8-8s-3.592-8-8-8m5.284 3.688a6.8 6.8 0 0 1 1.545 4.251c-.226-.043-2.482-.503-4.755-.217-.052-.112-.096-.234-.148-.355-.139-.33-.295-.668-.451-.99 2.516-1.023 3.662-2.498 3.81-2.69zM8 1.18c1.735 0 3.323.65 4.53 1.718-.122.174-1.155 1.553-3.584 2.464-1.12-2.056-2.36-3.74-2.551-4A7 7 0 0 1 8 1.18m-2.907.642A43 43 0 0 1 7.627 5.77c-3.193.85-6.013.833-6.317.833a6.87 6.87 0 0 1 3.783-4.78zM1.163 8.01V7.8c.295.01 3.61.053 7.02-.971.199.381.381.772.555 1.162l-.27.078c-3.522 1.137-5.396 4.243-5.553 4.504a6.82 6.82 0 0 1-1.752-4.564zM8 14.837a6.8 6.8 0 0 1-4.19-1.44c.12-.252 1.509-2.924 5.361-4.269.018-.009.026-.009.044-.017a28.3 28.3 0 0 1 1.457 5.18A6.7 6.7 0 0 1 8 14.837m3.81-1.171c-.07-.417-.435-2.412-1.328-4.868 2.143-.338 4.017.217 4.251.295a6.77 6.77 0 0 1-2.924 4.573z"/>
+             </svg>
+    </div>
+  </div>
+
+  <div class="menu-bar">
+    <button class="menu-btn">MENU ☰</button>
+  </div>
+</header>
+
+<section class="blog">
+<div class="container">
+<div class="row">
+
+<div class="col-left">
+    <div class="section-title">
+        <h2>Latest posts</h2>
+        <h1>Music blog</h1>
+    </div>
+
+    <div class="blog__large">
+        <div class="blog__large__pic">
+            <a href="#"><i class="fa fa-share-alt"></i></a>
+        </div>
+        <div class="blog__large__text">
+            <span>Music festival</span>
+            <h4>Guidelines for music festival event organisers: music festival harm reduction - December 2019</h4>
+            <p>Lorem ipsum dolor consectetur adipiscing eiusmod tempor incididunt ut labore et dolore</p>
+            <div class="blog__large__widget">
+                <div class="widget-row">
+                    <ul>
+                        <li>By <span>ERNA O’CONNER</span></li>
+                        <li>Dec 17, 2019</li>
+                    </ul>
+                    <ul>
+                        <li>230 Views</li>
+                        <li>18 Comments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="blog-grid">
+        <div class="blog-col">
+            <div class="blog__item">
+                <div class="blog__item__pic"><img src="https://preview.colorlib.com/theme/djoz/img/blog/blog-1.jpg"></div>
+                <div class="blog__item__text">
+                    <span>Music festival</span>
+                    <h5>World Music Festival | Free Events & Concerts in Chicago</h5>
+                    <ul><li>By <span>ERNA O’CONNER</span></li><li>Dec 17, 2019</li></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-col">
+            <div class="blog__item">
+                <div class="blog__item__pic"><img src="https://preview.colorlib.com/theme/djoz/img/blog/blog-2.jpg"></div>
+                <div class="blog__item__text">
+                    <span>Music festival</span>
+                    <h5>How ROQU Media and The Manual London staged Saudi...</h5>
+                    <ul><li>By <span>ERNA O’CONNER</span></li><li>Dec 17, 2019</li></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-col">
+            <div class="blog__item">
+                <div class="blog__item__pic"><img src="https://preview.colorlib.com/theme/djoz/img/blog/blog-3.jpg"></div>
+                <div class="blog__item__text">
+                    <span>Music festival</span>
+                    <h5>2019 Festival of the Sun music event, Port Macquarie</h5>
+                    <ul><li>By <span>ERNA O’CONNER</span></li><li>Dec 17, 2019</li></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-col">
+            <div class="blog__item">
+                <div class="blog__item__pic"><img src="https://preview.colorlib.com/theme/djoz/img/blog/blog-4.jpg"></div>
+                <div class="blog__item__text">
+                    <span>Music festival</span>
+                    <h5>Taylor Swift to Headline Glaston Music Festival</h5>
+                    <ul><li>By <span>ERNA O’CONNER</span></li><li>Dec 17, 2019</li></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-col">
+            <div class="blog__item">
+                <div class="blog__item__pic"><img src="https://preview.colorlib.com/theme/djoz/img/blog/blog-5.jpg"></div>
+                <div class="blog__item__text">
+                    <span>Music festival</span>
+                    <h5>24-hour festival Inner City Electronic returns</h5>
+                    <ul><li>By <span>ERNA O’CONNER</span></li><li>Dec 17, 2019</li></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-col">
+            <div class="blog__item">
+                <div class="blog__item__pic"><img src="https://preview.colorlib.com/theme/djoz/img/blog/blog-6.jpg"></div>
+                <div class="blog__item__text">
+                    <span>Music festival</span>
+                    <h5>Lost Paradise festival cancelled amid bushfire danger</h5>
+                    <ul><li>By <span>ERNA O’CONNER</span></li><li>Dec 17, 2019</li></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-right">
+    <div class="blog__sidebar__item">
+        <div class="blog__sidebar__title"><h4>Subscribe newsletter</h4></div>
+        <p>Ipsum dolor sit amet, adipiscing elit, sed eiusmod</p>
+        <form>
+            <input type="text" placeholder="Name">
+            <input type="text" placeholder="Email">
+            <button class="site-btn">Subscribe</button>
+        </form>
+    </div>
+
+    <div class="blog__sidebar__item">
+        <div class="blog__sidebar__title"><h4>Social media</h4></div>
+        <div class="blog__sidebar__social">
+            <a href="#"><i class="fa fa-facebook"></i></a>
+            <a href="#"><i class="fa fa-twitter"></i></a>
+            <a href="#"><i class="fa fa-instagram"></i></a>
+            <a href="#"><i class="fa fa-dribbble"></i></a>
+        </div>
+    </div>
+
+    <div class="blog__sidebar__item">
+        <div class="blog__sidebar__title"><h4>Recent posts</h4></div>
+
+        <a href="#" class="recent__item">
+            <div class="recent__item__pic"><img src="https://preview.colorlib.com/theme/djoz/img/blog/br-1.jpg"></div>
+            <div class="recent__item__text"><h6>2020 Bendigo Blues and Roots Music Festival...</h6><span>Dec 17, 2019</span></div>
+        </a>
+
+        <a href="#" class="recent__item">
+            <div class="recent__item__pic"><img src="https://preview.colorlib.com/theme/djoz/img/blog/br-2.jpg"></div>
+            <div class="recent__item__text"><h6>2020 Bendigo Blues and Roots Music Festival...</h6><span>Dec 17, 2019</span></div>
+        </a>
+
+        <a href="#" class="recent__item">
+            <div class="recent__item__pic"><img src="https://preview.colorlib.com/theme/djoz/img/blog/br-3.jpg"></div>
+            <div class="recent__item__text"><h6>2020 Bendigo Blues and Roots Music Festival...</h6><span>Dec 17, 2019</span></div>
+        </a>
+
+        <a href="#" class="recent__item">
+            <div class="recent__item__pic"><img src="https://preview.colorlib.com/theme/djoz/img/blog/br-4.jpg"></div>
+            <div class="recent__item__text"><h6>2020 Bendigo Blues and Roots Music Festival...</h6><span>Dec 17, 2019</span></div>
+        </a>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer class="about-footer">
+  <div class="footer-wave"></div>
+
+  <div class="footer-content">
+    <div class="footer-left">
+      <div class="footer-info">
+        <div class="footer-icon">☎</div>
+        <div>
+          <p>Phone</p>
+          <h4>1-677-124-44227</h4>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <div class="footer-icon">✉</div>
+        <div>
+          <p>Email</p>
+          <h4>DJ.Music@gmail.com</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-center">
+      <h2>DJoz</h2>
+      <div class="footer-social">
+            <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+             <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+             </svg></a>
+             <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-twitter" viewBox="0 0 16 16">
+             <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15"/>
+             </svg></a>
+             <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+             <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+             </svg></a>
+             <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dribbble" viewBox="0 0 16 16">
+             <path fill-rule="evenodd" d="M8 0C3.584 0 0 3.584 0 8s3.584 8 8 8c4.408 0 8-3.584 8-8s-3.592-8-8-8m5.284 3.688a6.8 6.8 0 0 1 1.545 4.251c-.226-.043-2.482-.503-4.755-.217-.052-.112-.096-.234-.148-.355-.139-.33-.295-.668-.451-.99 2.516-1.023 3.662-2.498 3.81-2.69zM8 1.18c1.735 0 3.323.65 4.53 1.718-.122.174-1.155 1.553-3.584 2.464-1.12-2.056-2.36-3.74-2.551-4A7 7 0 0 1 8 1.18m-2.907.642A43 43 0 0 1 7.627 5.77c-3.193.85-6.013.833-6.317.833a6.87 6.87 0 0 1 3.783-4.78zM1.163 8.01V7.8c.295.01 3.61.053 7.02-.971.199.381.381.772.555 1.162l-.27.078c-3.522 1.137-5.396 4.243-5.553 4.504a6.82 6.82 0 0 1-1.752-4.564zM8 14.837a6.8 6.8 0 0 1-4.19-1.44c.12-.252 1.509-2.924 5.361-4.269.018-.009.026-.009.044-.017a28.3 28.3 0 0 1 1.457 5.18A6.7 6.7 0 0 1 8 14.837m3.81-1.171c-.07-.417-.435-2.412-1.328-4.868 2.143-.338 4.017.217 4.251.295a6.77 6.77 0 0 1-2.924 4.573z"/>
+             </svg></a>
+      </div>
+    </div>
+
+    <div class="footer-right">
+      <h2>Stay With me</h2>
+      <div class="email-box">
+        <input type="email" placeholder="Email">
+        <button>➤</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
