@@ -1039,6 +1039,82 @@ body{
 .contact-icon,.footer-social a{transition:transform .35s ease,box-shadow .35s ease;animation:footerIconPulse 3s ease-in-out infinite;}
 .contact-icon:hover,.footer-social a:hover{transform:translateY(-8px) rotate(12deg);box-shadow:0 0 24px rgba(255,255,255,.35);}
 @keyframes footerIconPulse{0%,100%{box-shadow:0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 18px rgba(255,255,255,.18)}}
+
+
+/* MENU BUTTON DROPDOWN - WORKS ON LAPTOP AND MOBILE */
+.top-bar{
+    position:relative;
+    z-index:200;
+}
+.menu-toggle{
+    display:none;
+}
+.menu-box{
+    cursor:pointer;
+    border:none;
+    outline:none;
+    display:inline-block;
+}
+.dropdown-menu{
+    position:absolute;
+    top:55px;
+    right:0;
+    width:100%;
+    background:#111;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .45s ease;
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+.dropdown-menu ul{
+    list-style:none;
+    padding:10px 0;
+}
+.dropdown-menu li{
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+.dropdown-menu a{
+    display:block;
+    color:#fff;
+    text-decoration:none;
+    text-transform:uppercase;
+    font-size:16px;
+    letter-spacing:1px;
+    padding:15px 25px;
+    transition:.3s;
+}
+.dropdown-menu a:hover{
+    background:#5c00d6;
+    padding-left:35px;
+}
+.menu-toggle:checked ~ .dropdown-menu{
+    max-height:430px;
+}
+@media(max-width:900px){
+    .navbar{
+        height:80px;
+    }
+    .top-bar{
+        width:90%;
+    }
+    .dropdown-menu a{
+        font-size:15px;
+        padding:14px 20px;
+    }
+}
+@media(max-width:480px){
+    .top-bar{
+        width:95%;
+        height:50px;
+    }
+    .dropdown-menu{
+        top:50px;
+    }
+    .logo{
+        font-size:30px;
+    }
+}
+
 </style>
 </head>
 
@@ -1056,7 +1132,7 @@ body{
             <li><a href="./Discography/Discography.html">Discography</a></li>
             <li><a href="./Tours/tours.html">Tours</a></li>
             <li><a href="./Videos/videos.html">Videos</a></li>
-            <li><a href="./">Pages</a></li>
+            <li><a href="./blog/blog.html">Pages</a></li>
             <li><a href="./Contact.html">Contact</a></li>
         </ul>
 
@@ -1080,7 +1156,20 @@ body{
 </div>
 
 <div class="top-bar">
-    <button class="menu-box">MENU ☰</button>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="menu-box">MENU ☰</label>
+
+    <nav class="dropdown-menu">
+        <ul>
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="./about/about.html">About</a></li>
+            <li><a href="./Discography/Discography.html">Discography</a></li>
+            <li><a href="./Tours/tours.html">Tours</a></li>
+            <li><a href="./Videos/videos.html">Videos</a></li>
+            <li><a href="./blog/blog.html">Pages</a></li>
+            <li><a href="./Contact.html">Contact</a></li>
+        </ul>
+    </nav>
 </div>
 </header>
 

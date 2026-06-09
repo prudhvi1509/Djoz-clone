@@ -87,6 +87,77 @@
     font-size:18px;
     font-weight:700;
     cursor:pointer;
+    display:inline-block;
+}
+
+.menu-toggle{
+    display:none;
+}
+
+.menu-bar{
+    position:relative;
+}
+
+/* COLORLIB STYLE MENU DROPDOWN */
+.dropdown-menu{
+    position:absolute;
+    top:66px;
+    left:0;
+    width:100%;
+    min-height:270px;
+    background:#555;
+    list-style:none;
+    display:none;
+    z-index:999;
+    padding:20px 0 35px;
+    box-shadow:none;
+}
+
+.dropdown-menu li{
+    border:none;
+    margin-bottom:12px;
+    padding-left:38px;}
+
+.dropdown-menu li:last-child{
+    margin-bottom:0;
+}
+
+.dropdown-menu a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    padding:0;
+    font-size:18px;
+    font-weight:500;
+    letter-spacing:0;
+    text-transform:capitalize;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a.active{
+    background:transparent;
+    color:white;
+}
+
+.dropdown-menu .has-arrow::after{
+    content:"  ►";
+    font-size:12px;
+    margin-left:8px;
+}
+
+.menu-toggle:checked ~ .dropdown-menu{
+    display:block;
+}
+
+.menu-bar:has(.menu-toggle:checked){
+    height:340px;
+    align-items:flex-start;
+    padding-top:14px;
+}
+
+.menu-bar:has(.menu-toggle:checked) .menu-btn{
+    position:relative;
+    z-index:1000;
 }
 .about-skill{
     width:75%;
@@ -883,6 +954,20 @@ img{
         font-size:15px;
     }
 
+    .dropdown-menu{
+        width:100%;
+        left:0;
+        right:auto;
+        top:55px;
+        min-height:280px;
+        padding-top:18px;
+    }
+
+    .menu-bar:has(.menu-toggle:checked){
+        height:335px;
+        padding-top:10px;
+    }
+
     .about-skill{
         width:92%;
         margin:40px auto;
@@ -1126,13 +1211,13 @@ img{
         </div>
 
         <ul class="nav-links">
-            <li><a href="../landingpage.html">HOME</a></li>
-            <li><a href="#" class="active">ABOUT</a></li>
-            <li><a href="../Discography/Discography.html">DISCOGRAPHY</a></li>
-            <li><a href="../Tours/tours.html">TOURS</a></li>
-            <li><a href="../Videos/videos.html">VIDEOS</a></li>
-            <li><a href="../blog/blog.html">PAGES</a></li>
-            <li><a href="../Contact.html">CONTACT</a></li>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="#" class="active">About</a></li>
+            <li><a href="../Discography/Discography.html">Discography</a></li>
+            <li><a href="../Tours/tours.html">Tours</a></li>
+            <li><a href="../Videos/videos.html">Videos</a></li>
+            <li><a href="../blog/blog.html" class="has-arrow">Pages</a></li>
+            <li><a href="../Contact.html">Contact</a></li>
         </ul>
 
         <div class="social">
@@ -1154,9 +1239,21 @@ img{
 
     <div class="menu-bar">
 
-        <button class="menu-btn">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+        <label for="menu-toggle" class="menu-btn">
             MENU ☰
-        </button>
+        </label>
+
+        <ul class="dropdown-menu">
+            <li><a href="../index.html">HOME</a></li>
+            <li><a href="#" class="active">ABOUT</a></li>
+            <li><a href="../Discography/Discography.html">DISCOGRAPHY</a></li>
+            <li><a href="../Tours/tours.html">TOURS</a></li>
+            <li><a href="../Videos/videos.html">VIDEOS</a></li>
+            <li><a href="../blog/blog.html">PAGES</a></li>
+            <li><a href="../Contact.html">CONTACT</a></li>
+        </ul>
 
     </div>
 

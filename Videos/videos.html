@@ -616,17 +616,161 @@ body{
   from{transform:translateX(0);}
   to{transform:translateX(-1000px);}
 }
+
+/* ===== EXACT COLORLIB STYLE MENU DROPDOWN ===== */
+.nav-toggle{
+  display:none;
+}
+
+.header{
+  position:relative;
+  z-index:1000;
+}
+
+.menu-bar{
+  position:relative;
+  overflow:hidden;
+  transition:height .3s ease;
+  display:block;
+  padding-right:0;
+}
+
+.menu-btn{
+  position:absolute;
+  top:14px;
+  right:15px;
+  background:#222;
+  color:#fff;
+  border:0;
+  padding:9px 13px;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  border-radius:4px;
+  z-index:10;
+  user-select:none;
+  line-height:1.2;
+}
+
+.menu-btn:hover{
+  background:#111;
+}
+
+.menu-dropdown{
+  display:none;
+  list-style:none;
+  padding:70px 0 18px 32px;
+  margin:0;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:18px;
+  width:100%;
+}
+
+.menu-dropdown li{
+  line-height:1;
+}
+
+.menu-dropdown a{
+  color:#fff;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:600;
+  text-transform:capitalize;
+}
+
+.menu-dropdown a:hover,
+.menu-dropdown a.active{
+  color:#fff;
+}
+
+.nav-toggle:checked ~ .menu-bar{
+  height:336px;
+}
+
+.nav-toggle:checked ~ .menu-bar .menu-dropdown{
+  display:flex;
+}
+
+@media(max-width:992px){
+  .top-nav{
+    width:92%;
+  }
+
+  .menu-bar{
+    width:92%;
+  }
+}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;
+  }
+
+  .top-nav{
+    flex-direction:row;
+    justify-content:space-between;
+  }
+
+  .social{
+    width:auto;
+    margin-top:0;
+  }
+
+  .menu-bar{
+    width:92%;
+  }
+
+  .nav-toggle:checked ~ .menu-bar{
+    height:330px;
+  }
+
+  .menu-dropdown{
+    padding-left:28px;
+  }
+}
+
+@media(max-width:480px){
+  .top-nav{
+    flex-direction:column;
+    justify-content:center;
+  }
+
+  .social{
+    width:100%;
+    justify-content:center;
+    margin-top:8px;
+  }
+
+  .menu-bar{
+    width:92%;
+  }
+
+  .menu-btn{
+    right:12px;
+    font-size:16px;
+    padding:8px 12px;
+  }
+
+  .menu-dropdown a{
+    font-size:16px;
+  }
+}
+/* ===== END EXACT COLORLIB STYLE MENU DROPDOWN ===== */
+
 </style>
 </head>
 
 <body>
 
 <header class="header">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
   <div class="top-nav">
     <div class="logo">DJoz</div>
 
     <ul class="nav-links">
-      <li><a href="../landingpage.html">HOME</a></li>
+      <li><a href="../index.html">HOME</a></li>
       <li><a href="../about/about.html">ABOUT</a></li>
       <li><a href="../Discography/Discography.html">DISCOGRAPHY</a></li>
       <li><a href="../Tours/tours.html">TOURS</a></li>
@@ -652,7 +796,17 @@ body{
   </div>
 
   <div class="menu-bar">
-    <button class="menu-btn">MENU ☰</button>
+    <ul class="menu-dropdown">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../about/about.html">About</a></li>
+      <li><a href="../Discography/Discography.html">Discography</a></li>
+      <li><a href="../Tours/tours.html">Tours</a></li>
+      <li><a href="#" class="active">Videos</a></li>
+      <li><a href="../blog/blog.html">Pages ►</a></li>
+      <li><a href="../Contact.html">Contact</a></li>
+    </ul>
+
+    <label for="nav-toggle" class="menu-btn">MENU ☰</label>
   </div>
 </header>
 

@@ -577,6 +577,113 @@ button:focus{
     width:55px;
   }
 }
+
+
+/* ===== EXACT PHOTO MENU DROPDOWN - LEFT ITEMS ===== */
+.nav-toggle{
+  display:none;
+}
+
+.header{
+  position:relative;
+  z-index:50;
+}
+
+.menu-bar{
+  position:relative;
+  overflow:hidden;
+  transition:height .25s ease;
+  justify-content:flex-end;
+  align-items:flex-start;
+  padding-right:15px;
+  background:#555;
+}
+
+.menu-btn{
+  position:absolute;
+  top:14px;
+  right:15px;
+  background:#222;
+  color:#fff;
+  border:0;
+  border-radius:4px;
+  padding:10px 16px;
+  font-size:18px;
+  font-weight:800;
+  cursor:pointer;
+  z-index:5;
+  line-height:1.2;
+}
+
+.menu-dropdown{
+  display:none;
+  list-style:none;
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  padding:70px 0 18px 35px;
+  margin:0;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:18px;
+  background:transparent;
+}
+
+.menu-dropdown li{
+  margin:0;
+  padding:0;
+}
+
+.menu-dropdown a{
+  color:#fff;
+  font-size:18px;
+  font-weight:600;
+  text-decoration:none;
+  text-transform:capitalize;
+}
+
+.menu-dropdown a:hover,
+.menu-dropdown a.active{
+  color:#fff;
+}
+
+.nav-toggle:checked ~ .menu-bar{
+  height:336px;
+}
+
+.nav-toggle:checked ~ .menu-bar .menu-dropdown{
+  display:flex;
+}
+
+@media(max-width:992px){
+  .nav-toggle:checked ~ .menu-bar{
+    height:330px;
+  }
+  .menu-dropdown{
+    padding-left:30px;
+  }
+}
+
+@media(max-width:480px){
+  .menu-btn{
+    right:12px;
+    font-size:15px;
+    padding:9px 14px;
+  }
+  .menu-dropdown{
+    padding-left:24px;
+    gap:16px;
+  }
+  .menu-dropdown a{
+    font-size:16px;
+  }
+  .nav-toggle:checked ~ .menu-bar{
+    height:310px;
+  }
+}
+/* ===== END EXACT PHOTO MENU DROPDOWN ===== */
+
 </style>
 </head>
 
@@ -587,7 +694,7 @@ button:focus{
     <div class="logo">DJoz</div>
 
     <ul class="nav-links">
-      <li><a href="./landingpage.html">HOME</a></li>
+      <li><a href="./index.html">HOME</a></li>
       <li><a href="./about/about.html">ABOUT</a></li>
       <li><a href="./Discography/Discography.html">DISCOGRAPHY</a></li>
       <li><a href="./Tours/tours.html">TOURS</a></li>
@@ -612,8 +719,20 @@ button:focus{
     </div>
   </div>
 
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
   <div class="menu-bar">
-    <button class="menu-btn">MENU ☰</button>
+    <ul class="menu-dropdown">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./about/about.html">About</a></li>
+      <li><a href="./Discography/Discography.html">Discography</a></li>
+      <li><a href="./Tours/tours.html">Tours</a></li>
+      <li><a href="./Videos/videos.html">Videos</a></li>
+      <li><a href="./blog/blog.html">Pages</a></li>
+      <li><a href="#" class="active">Contact</a></li>
+    </ul>
+
+    <label for="nav-toggle" class="menu-btn">MENU ☰</label>
   </div>
 </header>
 

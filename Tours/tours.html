@@ -26,6 +26,45 @@ img {
   display: block;
 }
 
+/* MENU DROPDOWN - WORKS ON LAPTOP + MOBILE */
+.nav-toggle{
+  display:none;
+}
+
+.header{
+  position:relative;
+  z-index:1000;
+}
+
+.menu-btn{
+  display:inline-block;
+}
+
+.nav-links{
+  transition:all .3s ease;
+}
+
+.nav-toggle:checked ~ .top-nav .nav-links{
+  display:flex;
+  flex-direction:column;
+  position:absolute;
+  top:118px;
+  right:4%;
+  width:300px;
+  background:#3a075d;
+  padding:22px;
+  border-radius:8px;
+  z-index:9999;
+  gap:18px;
+  align-items:flex-start;
+  box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.nav-toggle:checked ~ .top-nav .nav-links a.active::after{
+  bottom:-6px;
+}
+
+
 /* HEADER */
 
 .header {
@@ -897,10 +936,217 @@ img {
         display:none;
     }
 }
+
+@media (max-width: 768px) {
+  .nav-toggle:checked ~ .top-nav .nav-links{
+    display:flex;
+    position:absolute;
+    top:145px;
+    left:50%;
+    right:auto;
+    transform:translateX(-50%);
+    width:90%;
+    max-width:420px;
+    background:#3a075d;
+    padding:20px;
+    border-radius:8px;
+    flex-direction:column;
+    gap:18px;
+    align-items:flex-start;
+    z-index:9999;
+  }
+}
+
+
+/* ===== EXACT COLORLIB STYLE MENU OUTPUT ===== */
+.header{
+  background:#2d014d;
+  position:relative;
+  z-index:1000;
+}
+
+.nav-toggle{
+  display:none !important;
+}
+
+.top-nav{
+  width:min(1170px,75%);
+  min-height:70px;
+}
+
+.menu-bar{
+  width:min(1170px,75%);
+  height:66px;
+  margin:35px auto 0;
+  background:#4a4a4a;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  justify-content:flex-end;
+  align-items:flex-start;
+  padding:0;
+  transition:height .25s ease;
+}
+
+.menu-btn{
+  position:absolute;
+  top:14px;
+  right:15px;
+  background:#222;
+  color:#fff;
+  padding:10px 14px;
+  font-size:18px;
+  font-weight:700;
+  border-radius:4px;
+  cursor:pointer;
+  z-index:10;
+  line-height:1;
+  user-select:none;
+}
+
+.menu-btn:hover{
+  background:#222;
+}
+
+.menu-dropdown{
+  display:none;
+  list-style:none;
+  padding:68px 0 0 40px;
+  margin:0;
+  width:100%;
+}
+
+.menu-dropdown li{
+  margin-bottom:18px;
+}
+
+.menu-dropdown a{
+  color:#fff;
+  font-size:18px;
+  font-weight:500;
+  text-decoration:none;
+  text-transform:capitalize;
+}
+
+.menu-dropdown a.active,
+.menu-dropdown a:hover{
+  color:#fff;
+}
+
+.nav-toggle:checked ~ .top-nav .nav-links{
+  display:flex !important;
+  position:static !important;
+  width:auto !important;
+  background:transparent !important;
+  padding:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  gap:clamp(18px, 2.2vw, 45px) !important;
+  transform:none !important;
+}
+
+.nav-toggle:checked ~ .menu-bar{
+  height:350px;
+}
+
+.nav-toggle:checked ~ .menu-bar .menu-dropdown{
+  display:block;
+}
+
+.countdown-section{
+  margin-top:0;
+}
+
+@media(max-width:1100px){
+  .top-nav,
+  .menu-bar{
+    width:92%;
+  }
+
+  .top-nav{
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .nav-links{
+    width:100%;
+    justify-content:center;
+    flex-wrap:wrap;
+    row-gap:14px;
+  }
+
+  .social{
+    position:static;
+  }
+}
+
+@media(max-width:768px){
+  .top-nav{
+    width:92%;
+  }
+
+  .nav-links{
+    display:none !important;
+  }
+
+  .nav-toggle:checked ~ .top-nav .nav-links{
+    display:none !important;
+  }
+
+  .social{
+    position:static;
+    width:100%;
+    justify-content:center;
+    margin-top:10px;
+  }
+
+  .menu-bar{
+    width:92%;
+    margin-top:25px;
+  }
+
+  .nav-toggle:checked ~ .menu-bar{
+    height:340px;
+  }
+
+  .menu-dropdown{
+    padding-left:30px;
+  }
+}
+
+@media(max-width:480px){
+  .menu-bar{
+    width:92%;
+  }
+
+  .menu-btn{
+    right:12px;
+    font-size:16px;
+    padding:9px 12px;
+  }
+
+  .menu-dropdown{
+    padding-left:25px;
+  }
+
+  .menu-dropdown a{
+    font-size:16px;
+  }
+
+  .nav-toggle:checked ~ .menu-bar{
+    height:315px;
+  }
+}
+/* ===== END EXACT COLORLIB STYLE MENU OUTPUT ===== */
+
 </style>
 </head>
 <body>
  <header class="header">
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
 
     <div class="top-nav">
 
@@ -909,7 +1155,7 @@ img {
         </div>
 
         <ul class="nav-links">
-            <li><a href="../landingpage.html">HOME</a></li>
+            <li><a href="../index.html">HOME</a></li>
             <li><a href="../about/about.html">ABOUT</a></li>
             <li><a href="../Discography/Discography.html">DISCOGRAPHY</a></li>
             <li><a href="#" class="active">TOURS</a></li>
@@ -937,9 +1183,19 @@ img {
 
     <div class="menu-bar">
 
-        <button class="menu-btn">
+        <ul class="menu-dropdown">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about/about.html">About</a></li>
+            <li><a href="../Discography/Discography.html">Discography</a></li>
+            <li><a href="#" class="active">Tours</a></li>
+            <li><a href="../Videos/videos.html">Videos</a></li>
+            <li><a href="../blog/blog.html">Pages&nbsp;&nbsp;►</a></li>
+            <li><a href="../Contact.html">Contact</a></li>
+        </ul>
+
+        <label for="nav-toggle" class="menu-btn">
             MENU ☰
-        </button>
+        </label>
 
     </div>
 
